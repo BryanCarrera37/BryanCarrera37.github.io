@@ -1,0 +1,31 @@
+---
+import type { OpenSource } from '../../data/types';
+import Section from '../ui/Section.astro';
+import PackageGroup from '../open-source/PackageGroup.astro';
+
+interface Props {
+  openSource: OpenSource;
+}
+
+const { openSource } = Astro.props;
+---
+
+<Section id="open-source" title={openSource.title}>
+  <p class="intro">{openSource.intro}</p>
+  {
+    openSource.groups.map((group) => (
+      <PackageGroup
+        group={group}
+        repoLabel={openSource.repoLabel}
+        registryLabel={openSource.registryLabel}
+      />
+    ))
+  }
+</Section>
+
+<style>
+  .intro {
+    max-width: 44rem;
+    margin-bottom: var(--space-8);
+  }
+</style>

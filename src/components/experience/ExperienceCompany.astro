@@ -1,0 +1,76 @@
+---
+import type { Company } from '../../data/types';
+import Card from '../ui/Card.astro';
+import TagList from '../ui/TagList.astro';
+import ExperienceRole from './ExperienceRole.astro';
+
+interface Props {
+  company: Company;
+  stackLabel: string;
+}
+
+const { company, stackLabel } = Astro.props;
+---
+
+<Card>
+  <div class="company-header">
+    <h3>{company.name}</h3>
+    <p class="period">{company.period}</p>
+  </div>
+  <p class="location">{company.location}</p>
+
+  <div class="roles">
+    {company.roles.map((role) => <ExperienceRole role={role} />)}
+  </div>
+
+  {
+    company.stack.length > 0 && (
+      <div class="stack">
+        <p class="stack-label">{stackLabel}</p>
+        <TagList items={company.stack} label={stackLabel} />
+      </div>
+    )
+  }
+</Card>
+
+<style>
+  .company-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    color: var(--color-accent);
+  }
+
+  .period {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-gray-700);
+  }
+
+  .location {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .roles {
+    margin-top: var(--space-4);
+  }
+
+  .stack {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .stack-label {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-gray-700);
+  }
+</style>

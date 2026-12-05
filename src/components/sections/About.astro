@@ -1,0 +1,50 @@
+---
+import type { About } from '../../data/types';
+import Card from '../ui/Card.astro';
+import Section from '../ui/Section.astro';
+
+interface Props {
+  about: About;
+}
+
+const { about } = Astro.props;
+---
+
+<Section id="about" title={about.title}>
+  <div class="paragraphs">
+    {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+  <ul class="focus-areas">
+    {
+      about.focusAreas.map((area) => (
+        <li>
+          <Card>
+            <h3>{area.title}</h3>
+            <p>{area.description}</p>
+          </Card>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .paragraphs {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 44rem;
+  }
+
+  .focus-areas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  h3 {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-lg);
+    color: var(--color-accent);
+  }
+</style>

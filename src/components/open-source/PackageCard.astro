@@ -1,0 +1,49 @@
+---
+import type { PackageInfo } from '../../data/types';
+import Card from '../ui/Card.astro';
+
+interface Props {
+  pkg: PackageInfo;
+  repoLabel: string;
+  registryLabel: string;
+}
+
+const { pkg, repoLabel, registryLabel } = Astro.props;
+---
+
+<Card>
+  <h4 class="name">{pkg.name}</h4>
+  <p class="description">{pkg.description}</p>
+  <p class="links">
+    <a href={pkg.registryUrl} target="_blank" rel="noopener noreferrer">{registryLabel}</a>
+    {
+      pkg.repoUrl && (
+        <a href={pkg.repoUrl} target="_blank" rel="noopener noreferrer">
+          {repoLabel}
+        </a>
+      )
+    }
+  </p>
+</Card>
+
+<style>
+  .name {
+    font-family: var(--font-mono);
+    font-size: var(--text-base);
+    word-break: break-word;
+    color: var(--color-accent);
+  }
+
+  .description {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+</style>

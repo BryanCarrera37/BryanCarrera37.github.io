@@ -1,0 +1,41 @@
+---
+import { defaultLocale, localeLabels, locales, type Locale } from '../../i18n/config';
+import { localeHome } from '../../utils/paths';
+
+interface Props {
+  current: Locale;
+  /** Accessible label describing the action, already translated. */
+  label: string;
+}
+
+const { current, label } = Astro.props;
+const target = locales.find((locale) => locale !== current) ?? defaultLocale;
+---
+
+<a
+  class="switcher"
+  href={localeHome(target)}
+  hreflang={target}
+  lang={target}
+  aria-label={label}
+  title={label}
+>
+  {localeLabels[target].short}
+</a>
+
+<style>
+  .switcher {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+  }
+
+  .switcher:hover {
+    color: var(--color-white);
+    background: var(--color-accent);
+  }
+</style>

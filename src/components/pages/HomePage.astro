@@ -1,0 +1,59 @@
+---
+import { getContent } from '../../data';
+import type { Locale } from '../../i18n/config';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../layout/Footer.astro';
+import Header from '../layout/Header.astro';
+import About from '../sections/About.astro';
+import Contact from '../sections/Contact.astro';
+import Credentials from '../sections/Credentials.astro';
+import Experience from '../sections/Experience.astro';
+import Hero from '../sections/Hero.astro';
+import OpenSource from '../sections/OpenSource.astro';
+import Skills from '../sections/Skills.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getContent(locale);
+---
+
+<BaseLayout locale={locale} title={content.meta.title} description={content.meta.description}>
+  <a class="skip-link" href="#main">{content.ui.skipToContent}</a>
+  <Header
+    locale={locale}
+    brand={content.hero.name}
+    nav={content.nav}
+    switchLabel={content.ui.switchLanguage}
+  />
+  <main id="main">
+    <Hero hero={content.hero} />
+    <About about={content.about} />
+    <Experience experience={content.experience} />
+    <OpenSource openSource={content.openSource} />
+    <Skills skills={content.skills} />
+    <Credentials credentials={content.credentials} viewLabel={content.ui.viewCredential} />
+    <Contact contact={content.contact} />
+  </main>
+  <Footer name={content.hero.name} note={content.ui.footerNote} />
+</BaseLayout>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: var(--space-4);
+    top: -4rem;
+    z-index: 20;
+    padding: var(--space-2) var(--space-4);
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-radius: var(--radius);
+  }
+
+  .skip-link:focus {
+    top: var(--space-2);
+    color: var(--color-white);
+  }
+</style>

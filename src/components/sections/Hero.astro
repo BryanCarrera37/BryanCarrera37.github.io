@@ -1,0 +1,70 @@
+---
+import type { Hero } from '../../data/types';
+import LinkButton from '../ui/LinkButton.astro';
+
+interface Props {
+  hero: Hero;
+}
+
+const { hero } = Astro.props;
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <p class="greeting">{hero.greeting}</p>
+    <h1 id="hero-title">{hero.name}</h1>
+    <p class="headline">{hero.headline}</p>
+    <p class="summary">{hero.summary}</p>
+    <p class="location">{hero.location}</p>
+    <div class="actions">
+      <LinkButton href={hero.primaryCta.href}>{hero.primaryCta.label}</LinkButton>
+      <LinkButton href={hero.secondaryCta.href} variant="secondary">
+        {hero.secondaryCta.label}
+      </LinkButton>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-16);
+    background: linear-gradient(to bottom, var(--color-white), var(--color-gray-100));
+  }
+
+  .greeting {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  h1 {
+    margin-top: var(--space-1);
+    font-size: var(--text-hero);
+    letter-spacing: -0.02em;
+  }
+
+  .headline {
+    margin-top: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-gray-700);
+  }
+
+  .summary {
+    max-width: 40rem;
+    margin-top: var(--space-6);
+    font-size: var(--text-lg);
+  }
+
+  .location {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+  }
+</style>

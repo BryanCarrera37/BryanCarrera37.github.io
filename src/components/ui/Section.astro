@@ -1,0 +1,35 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  /** Use the light gray background to alternate sections. */
+  shaded?: boolean;
+}
+
+const { id, title, shaded = false } = Astro.props;
+---
+
+<section id={id} class:list={['section', { shaded }]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <h2 id={`${id}-title`} class="section-title">{title}</h2>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .shaded {
+    background: var(--color-gray-100);
+  }
+
+  .section-title {
+    margin-bottom: var(--space-8);
+    font-size: var(--text-2xl);
+    padding-bottom: var(--space-3);
+    border-bottom: 3px solid var(--color-accent);
+    width: fit-content;
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+}
+
+const { href, variant = 'primary', external = false } = Astro.props;
+const externalAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class:list={['button', variant]} href={href} {...externalAttrs}><slot /></a>
+
+<style>
+  .button {
+    display: inline-block;
+    padding: var(--space-3) var(--space-6);
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .primary {
+    color: var(--color-white);
+    background: var(--color-accent);
+  }
+
+  .primary:hover {
+    color: var(--color-white);
+    background: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+  }
+
+  .secondary {
+    color: var(--color-accent);
+    background: var(--color-white);
+  }
+
+  .secondary:hover {
+    color: var(--color-accent-strong);
+    background: var(--color-accent-soft);
+  }
+</style>

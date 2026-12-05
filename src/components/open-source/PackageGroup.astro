@@ -1,0 +1,60 @@
+---
+import type { PackageGroup } from '../../data/types';
+import PackageCard from './PackageCard.astro';
+
+interface Props {
+  group: PackageGroup;
+  repoLabel: string;
+  registryLabel: string;
+}
+
+const { group, repoLabel, registryLabel } = Astro.props;
+---
+
+<div class="group">
+  <div class="group-header">
+    <h3>{group.ecosystem}</h3>
+    <a href={group.profile.href} target="_blank" rel="noopener noreferrer">
+      {group.profile.label}
+    </a>
+  </div>
+  <ul class="packages">
+    {
+      group.packages.map((pkg) => (
+        <li>
+          <PackageCard pkg={pkg} repoLabel={repoLabel} registryLabel={registryLabel} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .group + .group {
+    margin-top: var(--space-12);
+  }
+
+  .group-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+  }
+
+  .group-header a {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .packages {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--space-4);
+  }
+</style>

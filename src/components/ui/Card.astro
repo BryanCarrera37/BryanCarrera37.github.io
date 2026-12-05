@@ -1,0 +1,15 @@
+---
+/** Bordered surface used to group related content. */
+---
+
+<div class="card"><slot /></div>
+
+<style>
+  .card {
+    height: 100%;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+</style>

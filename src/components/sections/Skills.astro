@@ -1,0 +1,31 @@
+---
+import type { Skills } from '../../data/types';
+import Section from '../ui/Section.astro';
+import SkillGroup from '../skills/SkillGroup.astro';
+
+interface Props {
+  skills: Skills;
+}
+
+const { skills } = Astro.props;
+---
+
+<Section id="skills" title={skills.title} shaded>
+  <ul class="groups">
+    {
+      skills.groups.map((group) => (
+        <li>
+          <SkillGroup group={group} />
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-6);
+  }
+</style>

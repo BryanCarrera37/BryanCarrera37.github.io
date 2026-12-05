@@ -1,0 +1,47 @@
+---
+import type { Contact } from '../../data/types';
+import Section from '../ui/Section.astro';
+import LinkButton from '../ui/LinkButton.astro';
+
+interface Props {
+  contact: Contact;
+}
+
+const { contact } = Astro.props;
+---
+
+<Section id="contact" title={contact.title} shaded>
+  <p class="text">{contact.text}</p>
+  <div class="actions">
+    <LinkButton href={`mailto:${contact.email}`}>{contact.emailLabel}: {contact.email}</LinkButton>
+  </div>
+  <ul class="links">
+    {
+      contact.links.map((link) => (
+        <li>
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
+
+<style>
+  .text {
+    max-width: 40rem;
+  }
+
+  .actions {
+    margin-top: var(--space-6);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-6);
+    font-weight: 600;
+  }
+</style>
