@@ -29,7 +29,7 @@ export const es: SiteContent = {
   about: {
     title: 'Sobre mí',
     paragraphs: [
-      'Desarrollo software de forma profesional desde 2022. Pasé del trabajo de front end con Angular al desarrollo full stack y, hoy, al liderazgo técnico. En Grupo Ramos, uno de los grupos de retail más grandes de República Dominicana, soy responsable de la arquitectura, las integraciones entre sistemas y la lógica de negocio de proyectos estratégicos.',
+      'Desarrollo software de forma profesional desde 2022. Pasé del trabajo de front end con Angular al desarrollo full stack y, hoy, al liderazgo técnico. En Grupo Ramos, una empresa dominicana de retail, soy responsable de la arquitectura, las integraciones entre sistemas y la lógica de negocio de proyectos estratégicos.',
       'Disfruto convertir problemas repetidos en piezas reutilizables y bien documentadas. Por eso publico mis propias librerías en npm y NuGet, con releases automatizados, versionado y READMEs que otros desarrolladores pueden aprovechar rápidamente.',
     ],
     focusAreas: [

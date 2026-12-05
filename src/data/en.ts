@@ -29,7 +29,7 @@ export const en: SiteContent = {
   about: {
     title: 'About me',
     paragraphs: [
-      'I have been building software professionally since 2022, moving from front-end work in Angular to full stack development and, today, technical leadership. At Grupo Ramos, one of the largest retail groups in the Dominican Republic, I am responsible for architecture, system integrations and business logic across strategic projects.',
+      'I have been building software professionally since 2022, moving from front-end work in Angular to full stack development and, today, technical leadership. At Grupo Ramos, a Dominican retail company, I am responsible for architecture, system integrations and business logic across strategic projects.',
       'I enjoy turning repeated problems into well-documented, reusable building blocks. That is why I publish my own libraries on npm and NuGet, with automated releases, versioning and READMEs that other developers can pick up quickly.',
     ],
     focusAreas: [
