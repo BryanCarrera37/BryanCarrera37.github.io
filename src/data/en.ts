@@ -4,9 +4,9 @@ import type { SiteContent } from './types';
 export const en: SiteContent = {
   lang: 'en',
   meta: {
-    title: 'Bryan Carrera | Senior Software Developer & Technical Lead',
+    title: 'Bryan Carrera | Software Developer',
     description:
-      'Senior Software Developer and Technical Lead from the Dominican Republic. Scalable back ends and web apps with .NET, NestJS, React and Angular on AWS, plus open source libraries on npm and NuGet.',
+      'Software Developer from the Dominican Republic. Scalable back ends and web apps with .NET, NestJS, React and Angular on AWS, plus open source libraries on npm and NuGet.',
   },
   nav: [
     { id: 'about', label: 'About' },
@@ -19,7 +19,7 @@ export const en: SiteContent = {
   hero: {
     greeting: 'Hi, I am',
     name: 'Bryan Carrera',
-    headline: 'Senior Software Developer & Technical Lead',
+    headline: 'Software Developer',
     summary:
       'I design and build scalable, integration-heavy back ends and web applications with .NET, NestJS, React and Angular on AWS. I lead the technical side of projects, including work delivered by external teams, and I share reusable libraries as open source.',
     location: 'Santo Domingo, Dominican Republic · Open to remote work',
@@ -60,7 +60,7 @@ export const en: SiteContent = {
         period: 'Dec 2024 – Present',
         roles: [
           {
-            title: 'Senior Software Developer · Technical Lead on projects',
+            title: 'Software Developer',
             period: 'Dec 2024 – Present',
             highlights: [
               'Technical leader and project lead for strategic initiatives that other internal systems depend on, owning technical decisions, integrations with other systems and business logic.',

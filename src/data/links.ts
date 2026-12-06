@@ -1,6 +1,6 @@
 /** Single source of truth for external URLs, shared by every language. */
 export const links = {
-  email: 'bc00932@gmail.com',
+  email: 'bryancm07@outlook.com',
   linkedin: 'https://www.linkedin.com/in/bryan-carrera-1b9a3a1a9/',
   github: 'https://github.com/BryanCarrera37',
   npm: 'https://www.npmjs.com/~bryancm',

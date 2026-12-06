@@ -5,7 +5,7 @@
   "private": true,
   "description": "Personal portfolio of Bryan Carrera, built with Astro and published on GitHub Pages.",
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -17,8 +17,8 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.2.0",
-    "astro": "^5.0.0"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
