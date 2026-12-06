@@ -8,13 +8,13 @@ It is a static, bilingual (English and Spanish) site with no client-side JavaScr
 
 ## Tech stack
 
-- Astro 5 (static output) and TypeScript (strict)
+- Astro 7 (static output) and TypeScript (strict)
 - Plain CSS with design tokens (white base, gray and blue accents)
 - GitHub Actions for deployment to GitHub Pages
 
 ## Getting started
 
-Requirements: Node.js 20.3 or newer (22 recommended) and npm.
+Requirements: Node.js 22.23.4 or newer and npm.
 
 ```bash
 npm install        # install dependencies and create package-lock.json
