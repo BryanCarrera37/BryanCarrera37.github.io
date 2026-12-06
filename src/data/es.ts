@@ -4,9 +4,9 @@ import type { SiteContent } from './types';
 export const es: SiteContent = {
   lang: 'es',
   meta: {
-    title: 'Bryan Carrera | Desarrollador de Software Senior y Líder Técnico',
+    title: 'Bryan Carrera | Desarrollador de Software',
     description:
-      'Desarrollador de Software Senior y Líder Técnico de República Dominicana. Backends escalables y aplicaciones web con .NET, NestJS, React y Angular en AWS, además de librerías open source en npm y NuGet.',
+      'Desarrollador de Software  de la República Dominicana. Backends escalables y aplicaciones web con .NET, NestJS, React y Angular en AWS, además de librerías open source en npm y NuGet.',
   },
   nav: [
     { id: 'about', label: 'Sobre mí' },
@@ -19,7 +19,7 @@ export const es: SiteContent = {
   hero: {
     greeting: 'Hola, soy',
     name: 'Bryan Carrera',
-    headline: 'Desarrollador de Software Senior y Líder Técnico',
+    headline: 'Desarrollador de Software',
     summary:
       'Diseño y construyo backends escalables y aplicaciones web con muchas integraciones usando .NET, NestJS, React y Angular en AWS. Lidero la parte técnica de los proyectos, incluyendo los desarrollados por equipos externos, y comparto librerías reutilizables como open source.',
     location: 'Santo Domingo, República Dominicana · Disponible para trabajo remoto',
@@ -60,7 +60,7 @@ export const es: SiteContent = {
         period: 'dic. 2024 – Presente',
         roles: [
           {
-            title: 'Desarrollador de Software Senior · Líder Técnico en proyectos',
+            title: 'Desarrollador de Software',
             period: 'dic. 2024 – Presente',
             highlights: [
               'Líder técnico y responsable de proyectos estratégicos de los que dependen otros sistemas internos, a cargo de las decisiones técnicas, las integraciones con otros sistemas y la lógica de negocio.',
